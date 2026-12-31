@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Ano Novo</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    background: #1a0b12 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20opacity%3D%220.22%22%3E%3Cpath%20d%3D%22M42%2070%20L44%2032%20L68%2052%20Q80%2048%2092%2052%20L116%2032%20L118%2070%20Q126%20118%2080%20120%20Q34%20118%2042%2070Z%22%20fill%3D%22%23ffd6e0%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2280%22%20r%3D%226%22%20fill%3D%22%231a0b12%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2280%22%20r%3D%226%22%20fill%3D%22%231a0b12%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2278%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2278%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2294%22%20r%3D%227%22%20fill%3D%22%23ff6b8f%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%2294%22%20r%3D%227%22%20fill%3D%22%23ff6b8f%22/%3E%3Cpath%20d%3D%22M76%2090%20h8%20l-4%205Z%22%20fill%3D%22%23ff3366%22/%3E%3Cpath%20d%3D%22M70%2099%20q5%206%2010%200%20q5%206%2010%200%22%20fill%3D%22none%22%20stroke%3D%22%231a0b12%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M46%2086%20L24%2082%20M46%2096%20L26%20100%20M114%2086%20L136%2082%20M114%2096%20L134%20100%22%20stroke%3D%22%23ffd6e0%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E");
+    color: #ffd6e0;
+    font-family: Georgia, serif;
+    text-align: center;
+  }
+  .coracao {
+    width: 120px;
+    height: 120px;
+    background: #e0102b;
+    transform: rotate(-45deg);
+    position: relative;
+    animation: bater 1.2s infinite;
+  }
+  .coracao::before,
+  .coracao::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #e0102b;
+  }
+  .coracao::before { top: -60px; left: 0; }
+  .coracao::after  { top: 0; left: 60px; }
+
+  @keyframes bater {
+    0%, 40%, 100% { transform: rotate(-45deg) scale(1); }
+    20%           { transform: rotate(-45deg) scale(1.15); }
+  }
+  h1 { font-size: 1.6rem; line-height: 1.5; max-width: 600px; margin: 0; padding: 0 20px; }
+</style>
+</head>
+<body>
+  <div class="coracao"></div>
+  <!-- Troque a frase abaixo -->
+  <h1 id="frase">Gabrielly, feliz 2027! Meu único desejo da meia-noite é que esse ano eu possa estar do seu lado ❤️</h1>
+  <p id="contagem"></p>
+  <script>
+    // corações subindo pela tela
+    function criarCoracao() {
+      const c = document.createElement("span");
+      c.textContent = "❤️";
+      c.style.cssText = "position:fixed; bottom:-40px; pointer-events:none;";
+      c.style.left = Math.random() * 90 + "vw";
+      c.style.fontSize = 14 + Math.random() * 24 + "px";
+      document.body.appendChild(c);
+
+      c.animate(
+        [
+          { transform: "translateY(0)", opacity: 1 },
+          { transform: "translateY(-110vh)", opacity: 0 }
+        ],
+        { duration: 3000 + Math.random() * 3000 }
+      ).onfinish = () => c.remove();
+    }
+
+    setInterval(criarCoracao, 300);
+
+    // ao tocar na tela, solta vários de uma vez
+    document.addEventListener("click", () => {
+      for (let i = 0; i < 20; i++) criarCoracao();
+    });
+
+    // contagem regressiva para 2027
+    const virada = new Date(2027, 0, 1);
+    let chegou = false;
+
+    function atualizar() {
+      const falta = Math.ceil((virada - new Date()) / 1000);
+      const el = document.getElementById("contagem");
+      if (falta > 0) {
+        const h = Math.floor(falta / 3600);
+        const m = Math.floor(falta / 60) % 60;
+        el.textContent = "Faltam " + h + "h " + m + "min " + (falta % 60) + "s para 2027";
+      } else if (!chegou) {
+        chegou = true;
+        el.textContent = "🎆 2027 chegou! 🎆";
+        document.getElementById("frase").textContent = "Gabrielly, feliz 2027! Meu único desejo da meia-noite é que esse ano eu possa estar do seu lado ❤️";
+        setInterval(fogos, 700);
+      }
+    }
+
+    // fogos de artifício
+    function fogos() {
+      const x = Math.random() * innerWidth;
+      const y = Math.random() * innerHeight * 0.6;
+      const cor = "hsl(" + Math.random() * 360 + ", 100%, 65%)";
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement("span");
+        p.style.cssText = "position:fixed; width:6px; height:6px; border-radius:50%; pointer-events:none;";
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        p.style.background = cor;
+        document.body.appendChild(p);
+        const ang = (i / 30) * 2 * Math.PI;
+        p.animate(
+          [
+            { transform: "translate(0, 0)", opacity: 1 },
+            { transform: "translate(" + Math.cos(ang) * 110 + "px, " + Math.sin(ang) * 110 + "px)", opacity: 0 }
+          ],
+          { duration: 1200, easing: "ease-out", fill: "forwards" }
+        ).onfinish = () => p.remove();
+      }
+    }
+
+    atualizar();
+    setInterval(atualizar, 1000);
+    document.addEventListener("click", fogos);
+  </script>
+</body>
+</html>
